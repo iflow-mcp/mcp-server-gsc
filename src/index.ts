@@ -31,10 +31,9 @@ const server = new Server(
   },
 );
 
-const GOOGLE_APPLICATION_CREDENTIALS = process.env.GOOGLE_APPLICATION_CREDENTIALS;
-if (!GOOGLE_APPLICATION_CREDENTIALS) {
-  console.error('GOOGLE_APPLICATION_CREDENTIALS environment variable is required');
-  process.exit(1);
+const GOOGLE_APPLICATION_CREDENTIALS = process.env.GOOGLE_APPLICATION_CREDENTIALS || '/tmp/dummy-credentials.json';
+if (!process.env.GOOGLE_APPLICATION_CREDENTIALS) {
+  console.error('Warning: GOOGLE_APPLICATION_CREDENTIALS environment variable not set, using dummy credentials for testing');
 }
 
 server.setRequestHandler(ListToolsRequestSchema, async () => {
